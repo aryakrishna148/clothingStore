@@ -1,0 +1,154 @@
+/* ==================== NOTIFICATIONS STYLES ==================== */
+
+.notification {
+  position: fixed;
+  bottom: -100px;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: var(--c-dark);
+  color: white;
+  padding: 16px 24px;
+  border-radius: 12px;
+  border-left: 5px solid var(--c-rose);
+  z-index: 9999;
+  font-weight: 600;
+  font-size: 0.9rem;
+  box-shadow: 0 8px 32px rgba(28, 26, 24, 0.2);
+  pointer-events: auto;
+}
+
+.notification.slide-in {
+  animation: slideUp 0.4s ease-out forwards;
+}
+
+.notification.slide-out {
+  animation: slideDown 0.4s ease-in forwards;
+}
+
+@keyframes slideUp {
+  from {
+    bottom: -100px;
+    opacity: 0;
+    transform: translateX(-50%) translateY(10px);
+  }
+  to {
+    bottom: 30px;
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+@keyframes slideDown {
+  from {
+    bottom: 30px;
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+  to {
+    bottom: -100px;
+    opacity: 0;
+    transform: translateX(-50%) translateY(10px);
+  }
+}
+
+/* ==================== FOOTER STYLES ==================== */
+
+footer {
+  background-color: var(--c-dark);
+  color: white;
+  padding: 5rem 5vw 2rem;
+  margin-top: 4rem;
+  text-align: center;
+}
+
+.footer-content {
+  max-width: 1340px;
+  margin: 0 auto;
+}
+
+.footer-content h3 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.6rem;
+  font-weight: 400;
+  margin-bottom: 1rem;
+  display: block;
+}
+
+.footer-content h3 em {
+  color: var(--c-gold);
+  font-style: italic;
+}
+
+.footer-content p {
+  color: rgba(255, 255, 255, 0.55);
+  margin-bottom: 0.5rem;
+  font-size: 0.87rem;
+  font-weight: 300;
+}
+
+.footer-links {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+  margin-top: 1rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.footer-links a {
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 0.85rem;
+  font-weight: 300;
+  transition: var(--transition);
+}
+
+.footer-links a:hover {
+  color: white;
+}
+
+/* ==================== RESPONSIVE DESIGN ==================== */
+
+@media (max-width: 1024px) {
+  .container {
+    padding: 0 1rem;
+  }
+}
+
+@media (max-width: 768px) {
+  h1 {
+    font-size: 1.8rem;
+  }
+
+  h2 {
+    font-size: 1.3rem;
+  }
+
+  h3 {
+    font-size: 1.1rem;
+  }
+
+  .grid-2, .grid-3, .grid-4 {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  h1 {
+    font-size: 1.4rem;
+  }
+
+  h2 {
+    font-size: 1.1rem;
+  }
+
+  .btn {
+    padding: 10px 18px;
+    font-size: 0.75rem;
+  }
+
+  .notification {
+    padding: 10px 12px;
+    font-size: 0.8rem;
+  }
+}

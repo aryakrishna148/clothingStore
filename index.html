@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FashionHub - Clothing Store</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/navigation.css">
+    <link rel="stylesheet" href="css/home.css">
+    <link rel="stylesheet" href="css/liked.css">
+    <link rel="stylesheet" href="css/cart.css">
+    <link rel="stylesheet" href="css/orders.css">
+    <link rel="stylesheet" href="css/profile.css">
+    <link rel="stylesheet" href="css/notifications.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <div id="navbar"></div>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Home Page -->
+        <div data-page-content="home">
+            <div class="hero">
+                <div class="hero-content">
+                    <h1>Discover Premium <em>Fashion</em></h1>
+                    <p>Elevate your style with our curated collection of timeless clothing pieces</p>
+                    <a href="#products" class="btn btn-primary">Explore Collection</a>
+                </div>
+            </div>
+            <div class="products-section" id="products">
+                <div class="section-title">
+                    <h2>Featured Collection</h2>
+                    <p>Discover our latest arrivals and bestsellers</p>
+                </div>
+                <div class="grid grid-4" id="productsGrid"></div>
+            </div>
+        </div>
+
+        <!-- Liked Page -->
+        <div data-page-content="liked" class="hidden"></div>
+
+        <!-- Cart Page -->
+        <div data-page-content="cart" class="hidden"></div>
+
+        <!-- Orders Page -->
+        <div data-page-content="orders" class="hidden"></div>
+
+        <!-- Profile Page -->
+        <div data-page-content="profile" class="hidden"></div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <h3><em>Fashion</em>Hub</h3>
+            <p>&copy; 2026 FashionHub. All rights reserved.</p>
+            <div class="footer-links">
+                <a href="#home" data-page="home">About Us</a>
+                <a href="#home" data-page="home">Contact</a>
+                <a href="#home" data-page="home">Privacy Policy</a>
+                <a href="#home" data-page="home">Terms of Service</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript Files -->
+    <script src="js/app.js"></script>
+    <script src="components/navigation.js"></script>
+    <script src="components/home.js"></script>
+    <script src="components/liked.js"></script>
+    <script src="components/cart.js"></script>
+    <script src="components/orders.js"></script>
+    <script src="components/profile.js"></script>
+
+    <!-- Initialize Application -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Step 1: Create navigation
+            document.getElementById('navbar').innerHTML = createNavigation();
+            
+            // Step 2: Initialize the app
+            window.app = new App();
+            
+            // Step 3: Render initial home page with products
+            const productsGrid = document.getElementById('productsGrid');
+            if (productsGrid && window.homePage) {
+                productsGrid.innerHTML = window.homePage.getProductHTML();
+                window.homePage.attachEventListeners();
+            }
+            
+            // Step 4: Setup navigation click handlers
+            const navLinks = document.querySelectorAll('[data-page]');
+            navLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const page = link.getAttribute('data-page');
+                    
+                    // Hide all pages
+                    document.querySelectorAll('[data-page-content]').forEach(pageEl => {
+                        pageEl.classList.add('hidden');
+                    });
+                    
+                    // Show selected page
+                    const pageElement = document.querySelector(`[data-page-content="${page}"]`);
+                    if (pageElement) {
+                        pageElement.classList.remove('hidden');
+                    }
+                    
+                    // Update active nav link
+                    navLinks.forEach(l => l.classList.remove('active'));
+                    link.classList.add('active');
+                    
+                    // Load page-specific content
+                    window.app.currentPage = page;
+                    window.app.loadPageContent(page);
+                    
+                    window.scrollTo(0, 0);
+                });
+            });
+        });
+    </script>
+</body>
+</html>

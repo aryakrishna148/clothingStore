@@ -1,0 +1,226 @@
+/* ==================== PROFILE PAGE STYLES ==================== */
+
+.profile-container {
+  padding: 2.5rem 5vw 5rem;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.profile-header {
+  text-align: left;
+  margin-bottom: 3rem;
+}
+
+.profile-header h1 {
+  color: var(--c-dark);
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 2.2rem;
+  font-weight: 400;
+  margin-bottom: 0.3rem;
+}
+
+.profile-header p {
+  color: var(--c-mid);
+  font-size: 0.88rem;
+}
+
+.profile-layout {
+  max-width: 600px;
+}
+
+.profile-card {
+  background: white;
+  border-radius: 22px;
+  padding: 2.5rem;
+  box-shadow: var(--shadow);
+  margin-bottom: 2rem;
+}
+
+.profile-avatar {
+  width: 120px;
+  height: 120px;
+  background: linear-gradient(135deg, var(--c-rose) 0%, var(--c-rose2) 100%);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3rem;
+  margin: 0 auto 2rem;
+  color: white;
+}
+
+.form-group {
+  margin-bottom: 1.5rem;
+}
+
+.form-group label {
+  display: block;
+  font-weight: 600;
+  color: var(--c-dark);
+  margin-bottom: 0.5rem;
+  font-size: 0.9rem;
+  letter-spacing: 0.05em;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 11px 18px;
+  border: 1.5px solid var(--c-border);
+  border-radius: 11px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  transition: var(--transition);
+  background: white;
+  color: var(--c-dark);
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--c-rose);
+  box-shadow: 0 0 0 3px rgba(196, 112, 90, 0.1);
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+.profile-actions {
+  display: flex;
+  gap: 1rem;
+}
+
+.save-btn {
+  flex: 1;
+  padding: 13px;
+  background-color: var(--c-dark);
+  color: white;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.88rem;
+  letter-spacing: 0.06em;
+  transition: var(--transition);
+}
+
+.save-btn:hover {
+  background-color: var(--c-rose);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+.reset-btn {
+  flex: 1;
+  padding: 13px;
+  background-color: transparent;
+  color: var(--c-dark);
+  border: 1.5px solid var(--c-border);
+  border-radius: 30px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.88rem;
+  transition: var(--transition);
+}
+
+.reset-btn:hover {
+  border-color: var(--c-dark);
+  background: var(--c-dark);
+  color: white;
+}
+
+.info-section {
+  background: white;
+  border-radius: 22px;
+  padding: 2rem;
+  box-shadow: var(--shadow);
+  margin-bottom: 2rem;
+}
+
+.info-section h3 {
+  color: var(--c-dark);
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid var(--c-border);
+  padding-bottom: 1rem;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.4rem;
+  font-weight: 400;
+}
+
+.info-item {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--c-border);
+  font-size: 0.9rem;
+}
+
+.info-item:last-child {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.info-label {
+  font-weight: 600;
+  color: var(--c-dark);
+}
+
+.info-value {
+  color: var(--c-mid);
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 1rem;
+}
+
+.stat-card {
+  background: linear-gradient(135deg, var(--c-rose) 0%, var(--c-rose2) 100%);
+  color: white;
+  padding: 1.5rem;
+  border-radius: 11px;
+  text-align: center;
+}
+
+.stat-card.stat-red {
+  background: linear-gradient(135deg, #E8C4B8 0%, #D4A88F 100%);
+  color: var(--c-dark);
+}
+
+.stat-card.stat-green {
+  background: linear-gradient(135deg, var(--c-sage) 0%, #6B9475 100%);
+  color: white;
+}
+
+.stat-number {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.stat-label {
+  font-size: 0.85rem;
+  opacity: 0.9;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 500;
+}
+
+@media (max-width: 768px) {
+  .profile-card {
+    padding: 1.5rem;
+  }
+
+  .profile-actions {
+    flex-direction: column;
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+}
